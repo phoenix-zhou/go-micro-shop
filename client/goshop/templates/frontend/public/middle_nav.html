@@ -1,0 +1,91 @@
+{{ define "frontend/public/middle_nav.html" }}
+    <!-- 中间导航start banner_x -->
+    <div class="banner_x center">
+        <a href="/" target="_blank">
+            <div class="logo fl"></div>
+        </a>
+
+        <div class="nav fl">
+            <ul class="clearfix" id="nav_list">
+                <li class="link-category">
+                    <a href="#">全部商品分类</a>
+                    <div class="banner_y center">
+                        <div class="nav">
+                            <ul>
+                                {{range $key,$value := .goodsCateList}}
+                                    <li>
+
+                                        {{if eq $value.Link ""}}
+                                            <a href="category{{$value.Id}}" target="_blank">{{$value.Title}}</a>
+                                        {{else}}
+                                            <a href="{{$value.Link}}" target="_blank">{{$value.Title}}</a>
+                                        {{end}}
+
+                                        <div class="pop">
+                                            <ol class="cate_list clear">
+
+                                                {{range $k,$v := $value.GoodsCateItems}}
+                                                    <li>
+                                                        <div class="xuangou_left">
+                                                            {{if eq $v.Link ""}}
+                                                                <a href="category{{$v.Id}}" target="_blank"
+                                                                   class="clearfix">
+                                                                    <div class="img fl"><img
+                                                                                src="{{$v.CateImg | FormatImg}}"
+                                                                                alt="{{$v.Title}}"></div>
+                                                                    <span class="fl">{{$v.Title}}</span>
+                                                                </a>
+                                                            {{else}}
+                                                                <a href="{{$v.Link}}" target="_blank" class="clearfix">
+                                                                    <div class="img fl"><img
+                                                                                src="{{$v.CateImg | FormatImg}}"
+                                                                                alt="{{$v.Title}}"></div>
+                                                                    <span class="fl">{{$v.Title}}</span>
+                                                                </a>
+                                                            {{end}}
+                                                        </div>
+                                                    </li>
+
+                                                {{end}}
+                                            </ol>
+                                        </div>
+                                    </li>
+                                {{end}}
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                {{range $key,$value := .middleNavList}}
+                    <li>
+                        <a href="#" target="_blank">{{$value.Title}}</a>
+                        <ol class="children-list clearfix">
+                            {{range $k,$v := $value.GoodsItems}}
+                                <li>
+                                    <a href="#">
+                                        <img src="{{$v.GoodsImg | FormatImg}}" alt="{{$v.Title}}"/>
+                                        <p>{{$v.Price}}元</p>
+                                    </a>
+                                </li>
+                            {{end}}
+                        </ol>
+
+                    </li>
+                {{end}}
+
+            </ul>
+        </div>
+        <div class="search fr">
+            <form action="" method="post">
+                <div class="text fl">
+                    <input type="text" class="shuru" placeholder="xxx6&nbsp;xxxMIX现货">
+                </div>
+                <div class="submit fl">
+                    <input type="submit" class="sousuo" value="搜索"/>
+                </div>
+                <div class="clear"></div>
+            </form>
+            <div class="clear"></div>
+        </div>
+    </div>
+    <!-- end banner_x -->
+{{end}}

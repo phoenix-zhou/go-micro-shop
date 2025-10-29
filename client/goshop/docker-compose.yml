@@ -1,0 +1,49 @@
+version: "3"
+services:
+  redis: #配置redis,这里可以单独配置redis,把redis放到专门的一台服务器上
+    image: redis
+    restart: always
+    deploy:
+      replicas: 1 #副本数量
+
+  captcha_micro: #验证码微服务
+    image: captchamicro #镜像名称:通过项目打包并build成的验证码微服务镜像
+    restart: always
+    deploy:
+      replicas: 6 #副本数量
+      resources: #资源
+        limits: #配置cpu
+          cpus: "0.3" # 设置该容器最多只能使用 30% 的 CPU
+          memory: 500M # 设置该容器最多只能使用 500M内存
+          restart_policy: #定义容器重启策略, 用于代替 restart 参数
+          condition: on-failure #只有当容器内部应用程序出现问题才会重启
+
+  rbac_micro: #rbac微服务
+    image: rbacmicro
+    restart: always
+    deploy:
+      replicas: 6 #副本数量
+      resources: #资源
+        limits: #配置cpu
+          cpus: "0.3" # 设置该容器最多只能使用 30% 的 CPU
+          memory: 500M # 设置该容器最多只能使用 500M内存
+          restart_policy: #定义容器重启策略, 用于代替 restart 参数
+          condition: on-failure #只有当容器内部应用程序出现问题才会重启
+    depends_on:
+      - captcha_micro
+
+  ginshop: #客户端微服务
+    image: ginshop
+    restart: always
+    ports:
+      - 8080:8080
+    deploy:
+      replicas: 6 #副本数量
+      resources: #资源
+      limits: #配置cpu
+        cpus: "0.3" # 设置该容器最多只能使用 30% 的 CPU
+        memory: 500M # 设置该容器最多只能使用 500M内存
+        restart_policy: #定义容器重启策略, 用于代替 restart 参数
+        condition: on-failure #只有当容器内部应用程序出现问题才会重启
+    depends_on:
+      - rbac_micro

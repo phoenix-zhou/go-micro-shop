@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package manager;
+
+option go_package = "./proto/rbacManager";
+
+//管理员管理微服务rpc方法
+service RbacManager {
+	//获取管理员rpc方法: 请求参数ManagerGetRequest, 响应参数ManagerGetResponse
+    rpc ManagerGet(ManagerGetRequest) returns (ManagerGetResponse) {}
+    //增加管理员rpc方法: 请求参数ManagerAddRequest, 响应参数ManagerAddResponse
+    rpc ManagerAdd(ManagerAddRequest) returns (ManagerAddResponse) {}
+    //编辑管理员rpc方法: 请求参数ManagerEditRequest, 响应参数ManagerEditResponse
+    rpc ManagerEdit(ManagerEditRequest) returns (ManagerEditResponse) {}
+    //删除管理员rpc方法: 请求参数ManagerDeleteRequest, 响应参数ManagerDeleteResponse
+    rpc ManagerDelete(ManagerDeleteRequest) returns (ManagerDeleteResponse) {}
+}
+
+//管理员对应的结构体
+message ManagerModel{
+	int64 id=1;
+	string username=2;
+	string password=3;
+	string mobile=4;
+	string email=5;
+	int64 status =6;
+	int64 roleId=7;
+	int64 addTime=8;
+	int64 isSuper=9;
+	RoleModel role=10;  // 管理员关联的角色
+}
+
+//角色对应的结构体
+message RoleModel{
+	int64 id=1;
+	string title=2;
+	string description=3;
+	int64 status=4;
+	int64 addTime =5;
+}
+
+//获取管理员请求参数, 当传入id或者管理员名称时,获取对应的管理员数据,如果什么都没传入,则获取管理员列表
+message ManagerGetRequest{
+	int64 id =1;
+	string username =2;
+}
+
+//获取管理员响应参数
+message ManagerGetResponse{
+	repeated ManagerModel ManagerList=1;  //返回管理员切片
+}
+
+//增加管理员请求参数
+message ManagerAddRequest{
+	string username=1;
+	string password=2;
+	string mobile=3;
+	string email=4;
+	int64 status =5;
+	int64 roleId=6;
+	int64 addTime=7;
+	int64 isSuper=8;
+}
+
+//增加管理员响应参数
+message ManagerAddResponse{
+	bool success=1;
+	string message=2;
+}
+
+//编辑管理员请求参数
+message ManagerEditRequest{
+	int64 id=1;
+	string username=2;
+	string password=3;
+	string mobile=4;
+	string email=5;
+	int64 status =6;
+	int64 roleId=7;
+	int64 addTime=8;
+	int64 isSuper=9;
+}
+
+//编辑管理员响应参数
+message ManagerEditResponse{
+	bool success=1;
+	string message=2;
+}
+
+//删除管理员请求参数
+message ManagerDeleteRequest{
+	int64 id=1;
+}
+
+//删除管理员响应参数
+message ManagerDeleteResponse{
+	bool success=1;
+	string message=2;
+}

@@ -1,0 +1,149 @@
+syntax = "proto3";
+
+package rbac;
+
+option go_package = "./proto/rbacRole";
+
+//角色管理
+service RbacRole {
+    //获取角色rpc方法: 请求参数RoleGetRequest, 响应参数RoleGetResponse
+	rpc RoleGet(RoleGetRequest) returns (RoleGetResponse) {}
+	//增加角色rpc方法: 请求参数RoleAddRequest, 响应参数RoleAddResponse
+	rpc RoleAdd(RoleAddRequest) returns (RoleAddResponse) {}
+	//编辑角色rpc方法: 请求参数RoleEditRequest, 响应参数RoleEditResponse
+	rpc RoleEdit(RoleEditRequest) returns (RoleEditResponse) {}
+	//删除角色rpc方法: 请求参数RoleDeleteRequest, 响应参数RoleDeleteResponse
+	rpc RoleDelete(RoleDeleteRequest) returns (RoleDeleteResponse) {}
+
+    //授权
+	rpc RoleAuth(RoleAuthRequest) returns (RoleAuthResponse) {}
+	//授权提交
+    rpc RoleDoAuth(RoleDoAuthRequest) returns (RoleDoAuthResponse) {}
+
+    //权限判断:获取当前访问的URL对应的权限id,判断权限id是否在角色对应的权限中
+    rpc  MiddlewaresAuth(MiddlewaresAuthRequest) returns (MiddlewaresAuthResponse) {}
+}
+
+//角色相关model
+message RoleModel{
+	int64 id=1;
+	string title=2;
+	string description=3;
+	int64 status=4;
+	int64 addTime =5;
+}
+
+//权限相关模型:参考models/access.go
+message AccessModel{
+	int64 id=1;
+	string moduleName =2;
+	string actionName=3;
+	int64 type=4;
+	string url=5;
+	int64 moduleId=6;
+	int64 sort =7;
+	string description=8;
+	int64 status=9;
+ 	int64 addTime=10;
+	bool checked=11;
+	repeated AccessModel accessItem=12;
+}
+
+//获取角色请求参数
+message RoleGetRequest{
+    //角色id
+	int64 id =1;
+}
+
+//获取角色响应参数
+message RoleGetResponse{
+    //角色model切片
+	repeated RoleModel roleList=1;
+}
+
+//增加角色请求参数
+message RoleAddRequest{
+    //角色名称
+	string title=1;
+	//说明
+	string description=2;
+	//状态
+	int64 status=3;
+	//增加时间
+	int64 addTime =4;
+}
+
+//增加角色响应参数
+message RoleAddResponse{
+    //是否增加成功
+	bool success=1;
+	//返回状态说明
+	string message=2;
+}
+
+//编辑角色请求参数
+message RoleEditRequest{
+    //角色id
+	int64 id=1;
+	//角色名称
+	string title=2;
+	//说明
+	string description=3;
+	//状态
+	int64 status=4;
+	//增加时间
+	int64 addTime =5;
+}
+
+//编辑角色响应参数
+message RoleEditResponse{	
+	//是否编辑成功
+    bool success=1;
+    //返回状态说明
+    string message=2;
+}
+
+//删除角色请求参数
+message RoleDeleteRequest{
+	//角色id
+	int64 id=1;
+}
+
+//删除角色响应参数
+message RoleDeleteResponse{	
+	//是否删除成功
+    bool success=1;
+    //返回状态说明
+    string message=2;
+}
+
+//角色授权参数
+message RoleAuthRequest{
+	int64 roleId=1;
+}
+//角色授权响应参数
+message RoleAuthResponse{
+	repeated AccessModel accessList=1;
+}
+
+//角色授权提交参数
+message RoleDoAuthRequest{
+	int64 roleId=1;
+	repeated string accessIds=2;
+}
+
+//角色授权提交响应参数
+message RoleDoAuthResponse{
+	bool success=1;
+	string message=2;
+}
+
+//权限判断:角色是否有访问urlPath的权限,请求参数
+message MiddlewaresAuthRequest{
+	int64 roleId=1;
+	string urlPath=2;
+}
+//权限判断:响应参数 是否具有该访问权限
+message MiddlewaresAuthResponse{
+	bool hasPermission=1;
+}

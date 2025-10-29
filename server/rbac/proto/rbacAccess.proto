@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package access;
+
+option go_package = "./proto/rbacAccess";
+
+//权限管理
+service RbacAccess {
+    //获取权限rpc方法: 请求参数AccessGetRequest, 响应参数AccessGetResponse
+	rpc AccessGet(AccessGetRequest) returns (AccessGetResponse) {}
+	//增加权限rpc方法: 请求参数AccessAddRequest, 响应参数AccessAddResponse
+	rpc AccessAdd(AccessAddRequest) returns (AccessAddResponse) {}
+	//编辑权限rpc方法: 请求参数AccessEditRequest, 响应参数AccessEditResponse
+	rpc AccessEdit(AccessEditRequest) returns (AccessEditResponse) {}
+	//删除权限rpc方法: 请求参数AccessDeleteRequest, 响应参数AccessDeleteResponse
+	rpc AccessDelete(AccessDeleteRequest) returns (AccessDeleteResponse) {}
+}
+
+//权限相关model: 参考models/access.go
+message AccessModel{
+	int64 id=1;
+    string moduleName =2;
+    string actionName=3;
+    int64 type=4;
+    string url=5;
+    int64 moduleId=6;
+    int64 sort =7;
+    string description=8;
+    int64 status=9;
+    int64 addTime=10;
+    repeated AccessModel accessItem=11; //权限的自关联(切片类型)
+}
+
+//获取权限请求参数
+message AccessGetRequest{
+    //权限id, 也可以不传,不传的话就是获取所有权限列表
+	int64 id =1;
+}
+
+//获取权限响应参数
+message AccessGetResponse{
+    //权限model切片
+	repeated AccessModel AccessList=1;
+}
+
+//增加权限请求参数
+message AccessAddRequest{
+    string moduleName =1;
+    string actionName=2;
+    int64 type=3;
+    string url=4;
+    int64 moduleId=5;
+    int64 sort =6;
+    string description=7;
+    int64 status=8;
+    int64 addTime=9;
+}
+
+//增加权限响应参数
+message AccessAddResponse{
+    //是否增加成功
+	bool success=1;
+	//返回状态说明
+	string message=2;
+}
+
+//编辑权限请求参数
+message AccessEditRequest{
+    int64 id=1;
+    string moduleName =2;
+    string actionName=3;
+    int64 type=4;
+    string url=5;
+    int64 moduleId=6;
+    int64 sort =7;
+    string description=8;
+    int64 status=9;
+    int64 addTime=10;
+}
+
+//编辑权限响应参数
+message AccessEditResponse{	
+	//是否编辑成功
+    bool success=1;
+    //返回状态说明
+    string message=2;
+}
+
+//删除权限请求参数
+message AccessDeleteRequest{
+	//权限id
+	int64 id=1;
+}
+
+//删除权限响应参数
+message AccessDeleteResponse{	
+	//是否删除成功
+    bool success=1;
+    //返回状态说明
+    string message=2;
+}
+
+

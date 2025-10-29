@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package rbac;
+
+option go_package = "./proto/rbacLogin";
+
+service RbacLogin {
+    //登录操作
+	rpc Login(LoginRequest) returns (LoginResponse) {}
+}
+
+//用户信息model:参考models/manager.go,一一对应
+message ManagerModel{
+	int64 id=1;
+	string username=2;
+	string password=3;
+	string mobile=4;
+	string email=5;
+	int64 status=6;
+	int64 roleId=7;
+	int64 addTime=8;
+	int64 isSuper=9;
+}
+
+//登录请求参数
+message LoginRequest{
+	string username=1;
+	string password=2;
+}
+
+//登录返回参数
+message LoginResponse{
+	bool isLogin=1;
+	repeated ManagerModel userlist=2;  //因为在client端需要返回用户相关信息,故定义一个切片
+}

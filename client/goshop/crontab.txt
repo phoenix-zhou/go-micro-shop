@@ -1,0 +1,91 @@
+
+生成go.mod命令:
+    在main.go所在的文件夹下运行命令:
+        -> go mod init goshop
+    出现:
+        -> go: creating new go.mod: module goshop
+        -> go: to add module requirements and sums:
+        ->        go mod tidy
+    然后运行命令:
+        ->        go mod tidy℡
+        即可
+
+
+安装热加载:
+    ->go get github.com/pilu/fresh
+    ->fresh
+    或者
+    ->go install github.com/pilu/fresh@latest
+    ->fresh
+
+安装session包: 在main.go对应的目录下运行:
+-> go get github.com/gin-contrib/sessions
+安装redis存储引擎的包: 在main.go对应的目录下运行:
+-> go get github.com/gin-contrib/sessions/redis
+
+gorm文档
+https://gorm.io/zh_CN/docs/index.html
+安装gorm
+下载gorm以及对应的mysql驱动
+-> go get -u gorm.io/gorm
+-> go get -u gorm.io/driver/mysql
+
+或者直接
+import (
+	"gorm.io/gorm"
+	"gorm.io/driver/mysql"
+)
+然后 go mod tidy
+
+
+//引入captcha
+import (
+    "github.com/mojocn/base64Captcha"
+)
+然后 go mod tidy
+
+//GoLang 图像处理插件使用
+import (
+    . "github.com/hunterhug/go_image"
+)
+然后 go mod tidy
+
+//GoLang 生成二维码
+import (
+    "github.com/skip2/go-qrcode"
+)
+然后 go mod tidy
+
+//GoLang oss上传图片
+import (
+	"github.com/aliyun/aliyun-oss-go-sdk/oss"
+)
+然后 go mod tidy
+
+//GoLang cos上传图片
+import (
+	"github.com/tencentyun/cos-go-sdk-v5"
+)
+然后 go mod tidy
+
+//markdown语法
+import (
+    "github.com/gomarkdown/markdown"
+)
+然后 go mod tidy
+
+
+//腾讯云短信
+import (
+    "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common"
+	"github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/errors"
+	"github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/profile"
+	sms "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sms/v20210111" // 引入sms
+)
+然后 go mod tidy
+
+//跨域请求开启
+import (
+  "github.com/gin-contrib/cors"
+)
+然后 go mod tidy
